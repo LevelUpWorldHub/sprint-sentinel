@@ -12,7 +12,7 @@ It looks for five kinds of trouble:
 
 Grok (`grok-4.7` by default, from the [xAI API](https://docs.x.ai/developers/models)) writes the explanation when `XAI_API_KEY` is set. With no key, the same risks and the same concrete fixes come from deterministic rules. Nothing is edited in Jira until someone approves it in the issue panel or project page.
 
-Owner: Mark Yukhimets, Level Up Inc.
+Owner: Mark Yukhimets, Level Up LLC
 
 Category: Apps for Software Teams. Deadline: 22 December 2026, 12:00 PM PT.
 

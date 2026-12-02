@@ -1,10 +1,10 @@
 # Marketplace checklist
 
-Codegeist awards a bonus for an app that is published on the Atlassian Marketplace or submitted for review. Sprint Sentinel is not listed yet. A person from Level Up Inc has to do that in the developer console. Keep the listing link or the review-ticket URL for the Devpost form.
+Codegeist awards a bonus for an app that is published on the Atlassian Marketplace or submitted for review. Sprint Sentinel is not listed yet. A person from Level Up LLC has to do that in the developer console. Keep the listing link or the review-ticket URL for the Devpost form.
 
 Do this after `forge register` and a successful `forge deploy`.
 
-1. Create or join an Atlassian Marketplace partner account for Level Up Inc.
+1. Create or join an Atlassian Marketplace partner account for Level Up LLC
 2. In the developer console, open the app the CLI registered and complete the listing: name **Sprint Sentinel**, summary, and the description from `docs/SUBMISSION.md`.
 3. Add a privacy policy URL. State that, when `XAI_API_KEY` is set, issue keys, summaries, statuses, assignee display names, and story-point numbers are sent to xAI at `api.x.ai` to explain a risk. With no key, that data stays in Atlassian. State that a connected Teamwork Graph digest is visible to the whole site because the connector declares `replicatesPermissions: false`.
 4. Add a support contact and a documentation URL pointing at this README.

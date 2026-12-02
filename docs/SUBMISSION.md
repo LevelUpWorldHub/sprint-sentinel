@@ -8,7 +8,7 @@ Deadline: 22 December 2026, 12:00 PM Pacific Time.
 
 - Name: Sprint Sentinel
 - Tagline: An autonomous sprint agent that notices delivery risk and waits for a person before it changes Jira.
-- Owner: Mark Yukhimets, Level Up Inc
+- Owner: Mark Yukhimets, Level Up LLC
 - Category: Apps for Software Teams
 - Built with: Atlassian Forge, Jira, Confluence, Rovo, Atlassian MCP, Teamwork Graph, Grok / xAI
 

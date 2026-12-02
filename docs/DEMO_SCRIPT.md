@@ -46,6 +46,6 @@ Open Rovo Studio or the MCP client long enough to show the Sprint Sentinel tools
 
 ## 4:05–4:30 Close
 
-"This is a Forge app for software teams: Jira and Confluence, a Rovo agent, Atlassian MCP, and Teamwork Graph. The agent notices the problem. A person decides. Built by Mark Yukhimets at Level Up Inc for Codegeist 2026."
+"This is a Forge app for software teams: Jira and Confluence, a Rovo agent, Atlassian MCP, and Teamwork Graph. The agent notices the problem. A person decides. Built by Mark Yukhimets at Level Up LLC for Codegeist 2026."
 
 Stop. Upload the video to YouTube as public. Unlisted is not enough. Paste the URL into Devpost.
