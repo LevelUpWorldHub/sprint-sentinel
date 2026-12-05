@@ -27,5 +27,16 @@
     "eslint": "^9.39.1",
     "eslint-plugin-react": "^7.37.5",
     "eslint-plugin-react-hooks": "^5.2.0"
+  },
+  "overrides": {
+    "websocket-driver": "^0.8.3",
+    "ws@^7.0.0": "^7.5.14",
+    "ws@^8.0.0": "^8.23.0",
+    "tar-fs": "^2.1.4",
+    "tmp": "^0.2.6",
+    "launch-editor": "^2.14.2",
+    "compression": "^1.8.2",
+    "webpack-dev-middleware": "^7.4.6",
+    "prosemirror-view": "^1.42.3"
   }
 }
