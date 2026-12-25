@@ -27,7 +27,8 @@ modules:
   rovo:agent:
     - key: sprint-sentinel-agent
       name: Sprint Sentinel
-      description: Notices sprint risk and proposes a fix. Applies it only after a person approves.
+      description: Notices sprint risk and proposes a fix. Applies it only after a
+        person approves.
       icon: resource:icons;sentinel.svg
       prompt: resource:agent;prompts/agent-prompt.txt
       conversationStarters:
@@ -90,18 +91,21 @@ modules:
       name: Scan a project
       function: fn-scan-project
       actionVerb: GET
-      description: Check one Jira project for stalled work, blockers, scope creep, overload, and sprint-goal risk. Does not change Jira.
+      description: Check one Jira project for stalled work, blockers, scope creep,
+        overload, and sprint-goal risk. Does not change Jira.
       inputs:
         projectKey:
           title: Project key
           type: string
           required: false
-          description: Jira project key, for example PROJ. Uses the current project when the chat is opened there.
+          description: Jira project key, for example PROJ. Uses the current project when
+            the chat is opened there.
     - key: explain-issue
       name: Explain an issue
       function: fn-explain-issue
       actionVerb: GET
-      description: Explain the delivery risks on one issue and the fix waiting for approval. Does not change Jira.
+      description: Explain the delivery risks on one issue and the fix waiting for
+        approval. Does not change Jira.
       inputs:
         issueKey:
           title: Issue key
@@ -128,7 +132,8 @@ modules:
       name: Project health
       function: fn-project-health
       actionVerb: GET
-      description: Report watcher health, Grok configuration, the last error, and whether a digest has been published.
+      description: Report watcher health, Grok configuration, the last error, and
+        whether a digest has been published.
       inputs:
         projectKey:
           title: Project key
@@ -139,18 +144,21 @@ modules:
       name: Teamwork Graph context
       function: fn-graph-context
       actionVerb: GET
-      description: Return the Teamwork Graph context captured on the last check, including cross-project assignment load.
+      description: Return the Teamwork Graph context captured on the last check,
+        including cross-project assignment load.
       inputs:
         projectKey:
           title: Project key
           type: string
           required: true
-          description: Jira project key whose last Teamwork Graph snapshot should be returned.
+          description: Jira project key whose last Teamwork Graph snapshot should be
+            returned.
     - key: propose-fix
       name: Propose a fix
       function: fn-propose-fix
       actionVerb: CREATE
-      description: Record a fix proposal for a risk id. Does not edit Jira. A person must approve it before anything changes.
+      description: Record a fix proposal for a risk id. Does not edit Jira. A person
+        must approve it before anything changes.
       inputs:
         projectKey:
           title: Project key
@@ -166,7 +174,8 @@ modules:
       name: Approve a fix
       function: fn-approve-fix
       actionVerb: TRIGGER
-      description: Apply one pending fix after the user explicitly approves that proposal id. Set confirm true only then.
+      description: Apply one pending fix after the user explicitly approves that
+        proposal id. Set confirm true only then.
       inputs:
         projectKey:
           title: Project key
@@ -187,7 +196,8 @@ modules:
       name: Dismiss a fix
       function: fn-dismiss-fix
       actionVerb: TRIGGER
-      description: Dismiss one proposal after the user explicitly rejects it. Set confirm true only then.
+      description: Dismiss one proposal after the user explicitly rejects it. Set
+        confirm true only then.
       inputs:
         projectKey:
           title: Project key
@@ -208,7 +218,8 @@ modules:
       name: Write the daily digest
       function: fn-write-digest
       actionVerb: CREATE
-      description: Publish today's Confluence risk digest after the user explicitly asks. Set confirm true only then.
+      description: Publish today's Confluence risk digest after the user explicitly
+        asks. Set confirm true only then.
       inputs:
         projectKey:
           title: Project key
@@ -236,15 +247,12 @@ modules:
       timeoutSeconds: 120
     - key: fn-issue-watch
       handler: index.onIssueEvent
-      timeoutSeconds: 90
     - key: fn-connector
       handler: index.onConnectionChange
     - key: fn-scan-project
       handler: index.actionScanProject
-      timeoutSeconds: 90
     - key: fn-explain-issue
       handler: index.actionExplainIssue
-      timeoutSeconds: 90
     - key: fn-list-pending
       handler: index.actionListPending
     - key: fn-project-health
@@ -255,12 +263,10 @@ modules:
       handler: index.actionProposeFix
     - key: fn-approve-fix
       handler: index.actionApproveFix
-      timeoutSeconds: 60
     - key: fn-dismiss-fix
       handler: index.actionDismissFix
     - key: fn-write-digest
       handler: index.actionWriteDigest
-      timeoutSeconds: 90
 resources:
   - key: main
     path: src/frontend/index.jsx
@@ -293,10 +299,16 @@ permissions:
     fetch:
       backend:
         - address: api.x.ai
-          category: analytics
-          inScopeEUD: true
 app:
-  id: ari:cloud:ecosystem::app/00000000-0000-4000-8000-000000000001
+  rovo:
+    tag: sentinel
+    description: Detect Jira sprint risks and apply approved fixes via Rovo and MCP
+    keywords:
+      - sprint-risk
+      - jira
+      - rovo
+      - triage
+      - agile
   licensing:
     enabled: false
   runtime:
@@ -308,3 +320,4 @@ app:
       required: true
     confluence:
       required: false
+  id: ari:cloud:ecosystem::app/0c44d8ab-6ff2-43ea-975d-40830d7b0eb7
