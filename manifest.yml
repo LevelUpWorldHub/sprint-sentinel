@@ -300,6 +300,15 @@ permissions:
       backend:
         - address: api.x.ai
 app:
+  rovo:
+    tag: sentinel
+    description: Detect Jira sprint risks and apply approved fixes via Rovo and MCP
+    keywords:
+      - sprint-risk
+      - jira
+      - rovo
+      - triage
+      - agile
   licensing:
     enabled: false
   runtime:

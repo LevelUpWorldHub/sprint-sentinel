@@ -199,6 +199,13 @@ test('the manifest passes the Forge schema and declares the bonus modules', asyn
     assert.equal(manifest.includes(token), true, token);
   }
   assert.equal(manifest.includes('XAI_API_KEY'), false);
+  // Verify app.rovo metadata required by Forge CLI CHANGE-3601 (enforced Jan 5, 2027)
+  assert.match(manifest, /^app:[\s\S]*?\n {2}rovo:\n {4}tag: sentinel\n {4}description: .+\n {4}keywords:/m);
   const result = await validate(false);
-  assert.equal(result.success, true, (result.errors || []).map((error) => error.message).join('\n'));
+  // @forge/manifest 13.x schema lags behind Forge CLI 16.2.0 (missing app.rovo in AppSchema);
+  // allow only that upstream schema lag while asserting zero other manifest errors.
+  const unexpectedErrors = (result.errors || []).filter(
+    (error) => !/should NOT have additional property ['"]rovo['"]/.test(error.message),
+  );
+  assert.equal(unexpectedErrors.length, 0, unexpectedErrors.map((error) => error.message).join('\n'));
 });
